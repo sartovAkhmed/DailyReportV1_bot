@@ -6,7 +6,10 @@ const bot = new TelegramBot(token, { polling: true });
 const imagePath = "./image.png";
 
 // Ссылка на ваше web-приложение
-const appUrl = "https://ваш-сайт.сом";
+const appUrl = "https://sartovakhmed-eldik-daily-report-c3a3.twc1.net/";
+
+// Ссылка на бота
+const botLink = "https://t.me/ourEraFinance_bot";
 
 // Обработка команды /start
 bot.onText(/\/start/, async (msg) => {
@@ -27,7 +30,7 @@ bot.onText(/\/start/, async (msg) => {
 
 🎯 Цель проекта: Сделать процессы оплаты и контроля выручки быстрыми, прозрачными и удобными как для владельцев, так и для клиентов.
 
-👇 Нажмите кнопку ниже, чтобы открыть приложение:
+👇 Нажмите кнопку ниже, чтобы открыть приложение или бота:
 `;
 
   try {
@@ -37,6 +40,7 @@ bot.onText(/\/start/, async (msg) => {
       reply_markup: {
         inline_keyboard: [
           [{ text: "Открыть приложение", url: appUrl }],
+          [{ text: "Перейти к боту @ourEraFinance_bot", url: botLink }],
           [
             { text: "Помощь", callback_data: "help" },
             { text: "Контакты", callback_data: "contacts" },
@@ -62,7 +66,7 @@ bot.on("callback_query", (query) => {
   } else if (query.data === "contacts") {
     bot.sendMessage(
       chatId,
-      "Телефон: +996 XXX XXX XXX\nEmail: support@eldik.com"
+      "Телефон: +996 990 420-350\nEmail: akhmedturan@gmail.com"
     );
   }
 
